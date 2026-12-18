@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 #utility functions
 
@@ -49,14 +49,14 @@ def tm_trial():
 def tm_print():
         global time_build, time_other, time_trial, time_prev
         t=time.time()
-        print "time_build %f [s]" % (time_build)
-        print "time_trial %f [s]" % (time_trial)
-        print "time_other %f [s]" % (time_other)
+        print("time_build %f [s]" % (time_build))
+        print("time_trial %f [s]" % (time_trial))
+        print("time_other %f [s]" % (time_other))
 
 
 def median(num_list):
         t = sorted(num_list)
-        print "measured time = ", t
+        print("measured time = ", t)
         return t[len(num_list)//2]
 
 def min(num_list):
@@ -64,7 +64,7 @@ def min(num_list):
         return t[0]
 
 def prebuild(c_source_list, cc_options, kernel_file):
-        t=tm_other()
+	t=tm_other()
 	#print('[patt progress] prebuild start %f' % t)
 
 	cmd = 'mkdir patt_result/temp/prebuild'
@@ -86,7 +86,7 @@ def prebuild(c_source_list, cc_options, kernel_file):
 	#cmd = 'llvm-as ./patt_result/temp/prebuild/kernel.ll -o ./patt_result/temp/prebuild/kernel.bc'
 	#subprocess.call(cmd, shell=True)
 
-        t=tm_build()
+	t=tm_build()
         #print('[patt progress] prebuild end %f'%t)
 
 
@@ -104,7 +104,7 @@ def build(polly_additional_passes):
 
 
 def real_build(polly_additional_passes):
-        t=tm_other()
+	t=tm_other()
 	#print('[patt progress] build start %f'%t)
 	print('[build] polly_additional_passes: '+polly_additional_passes)
 
@@ -118,7 +118,7 @@ def real_build(polly_additional_passes):
 	#all necessary files are included in patt_result/temp/prebuild
 
 	#patt's default options
-	polly_passes = '-debug '
+	polly_passes = '-debug ' if os.environ.get('PATT_DEBUG') == '1' else ''
 	polly_passes += '-basicaa '
 	polly_passes += '-polly-process-unprofitable '
 	polly_passes += '-polly-ignore-aliasing '
@@ -160,12 +160,12 @@ def real_build(polly_additional_passes):
 
 	cmd = 'clang -lgomp -lm -o ./patt_result/temp/build/kernel_polly_exe ./patt_result/temp/build/kernel_polly.o ' + drivers
 	subprocess.call(cmd, shell=True)
-        t=tm_build()
+	t=tm_build()
         #print('[patt progress] build end %f'%t)
 
 
 def make_measure_script(threads):
-        t=tm_other()
+	t=tm_other()
 	#print('[patt progress] make_measure_script start %f'%t)
 
 	#exe name: kernel_polly_exe
@@ -182,17 +182,17 @@ def make_measure_script(threads):
 	#get current path
 	cmd = 'pwd'
 	subprocess.call(cmd, shell=True)
-	popen_obj = subprocess.Popen(cmd.split(' '), stdout=subprocess.PIPE)
+	popen_obj = subprocess.Popen(cmd.split(' '), stdout=subprocess.PIPE, universal_newlines=True)
 	std_out_and_err = popen_obj.communicate()
 	global current_path
 	current_path = std_out_and_err[0].strip()
-        t=tm_build()
+	t=tm_build()
         #print('[patt progress] make_measure_script end %f'%t)
 
 
 current_path = ''
 def measure(info, remote, repetition, timeout):
-        t=tm_other()
+	t=tm_other()
 	#print('[patt progress] measure start %f'%t)
 	info['meas_num'] += 1
 	print('[measure] meas_num: ' + str(info['meas_num']))
@@ -216,12 +216,12 @@ def measure(info, remote, repetition, timeout):
 
 		#get the result
 		cmd = 'head -n 1 ./patt_result/temp/build/time_result'
-		popen_obj = subprocess.Popen(cmd.split(' '), stdout=subprocess.PIPE)
+		popen_obj = subprocess.Popen(cmd.split(' '), stdout=subprocess.PIPE, universal_newlines=True)
 		std_out_and_err = popen_obj.communicate()
 		if std_out_and_err[0].strip() == '':
 			#timeout
 			print('[measure] this_time: '+str(timeout_num))
-                        t=tm_trial()
+			t=tm_trial()
                         #print('[patt progress] measure end0  %f'%t)
 			return timeout_num
 
@@ -230,14 +230,14 @@ def measure(info, remote, repetition, timeout):
 		this_time_list.append(this_time_list_temp)
 
         #this_time = numpy.median(this_time_list)
-        this_time = median(this_time_list)
+	this_time = median(this_time_list)
 	#this_time = min(this_time_list)
 	if this_time == 0.0:
 		this_time = error_num
 
 	print('[measure] this_time: '+str(this_time))
 
-        t=tm_trial()
+	t=tm_trial()
 	#print('[patt progress] measure end1  %f'%t)
 	return this_time
 

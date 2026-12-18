@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 import sys
 import re
@@ -28,7 +28,7 @@ def extract(input_file):
 if __name__ == '__main__':
 	argc = len(sys.argv) 
 	if (argc != 2):
-		print 'Usage: %s <inputFile>' % sys.argv[0]
+		print('Usage: %s <inputFile>' % sys.argv[0])
 		exit()
 	extract(sys.argv[1])
 

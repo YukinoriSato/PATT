@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 #----------------------------------------------------------------
 #----------------------------------------------------------------
@@ -15,6 +15,7 @@
 #----------------------------------------------------------------
 from util.util import *
 import sys
+import math
 import functools
 
 #----------------------------------------------------------------
@@ -24,11 +25,11 @@ def init_simplex(init_coord, all_list_list):
 	# initialize a right-angled simplex in the search space
 
 
-        print init_coord, all_list_list
+	print(init_coord, all_list_list)
 
 
 	x0 = init_coord
-	dim_uplimits = map(len, all_list_list)
+	dim_uplimits = list(map(len, all_list_list))
 	sim_size = max(dim_uplimits)
 
 	coord = list(x0)
@@ -95,34 +96,34 @@ def get_centroid(coords):
 def get_reflection(refl_coefs, coord, centroid):
 	#Return a reflection coordinate
 	sub_coord = sub_coords(centroid, coord)
-	return map(lambda x: add_coords(centroid, mul_coords(x, sub_coord)), refl_coefs)
+	return list(map(lambda x: add_coords(centroid, mul_coords(x, sub_coord)), refl_coefs))
     
 def get_expansion(exp_coefs, coord, centroid):
 	#Return an expansion coordinate
 	sub_coord = sub_coords(coord, centroid)
-	return map(lambda x: add_coords(centroid, mul_coords(x, sub_coord)), exp_coefs)
+	return list(map(lambda x: add_coords(centroid, mul_coords(x, sub_coord)), exp_coefs))
     
 def get_contraction(cont_coefs, coord, centroid):
 	#Return a contraction coordinate
 	sub_coord = sub_coords(coord, centroid)
-	return map(lambda x: add_coords(centroid, mul_coords(x, sub_coord)), cont_coefs)
+	return list(map(lambda x: add_coords(centroid, mul_coords(x, sub_coord)), cont_coefs))
 
 def get_shrinkage(shri_coef, coord, rest_coords):
 	#Return a shrinkage simplex
-	return map(lambda x: add_coords(coord, mul_coords(shri_coef, sub_coords(x, coord))), rest_coords)
+	return list(map(lambda x: add_coords(coord, mul_coords(shri_coef, sub_coords(x, coord))), rest_coords))
 
 #----------------------------------------------------------------
 def sub_coords(coord1, coord2):
 	#coord1 - coord2
-	return map(lambda x,y: x-y, coord1, coord2)
+	return list(map(lambda x,y: x-y, coord1, coord2))
 
 def add_coords(coord1, coord2):
 	#coord1 + coord2
-	return map(lambda x,y: x+y if x+y>=0 else 0, coord1, coord2)
+	return list(map(lambda x,y: x+y if x+y>=0 else 0, coord1, coord2))
 
 def mul_coords(coef, coord):
 	#coef * coord
-	return map(lambda x: int(round(1.0*coef*x)), coord)
+	return list(map(lambda x: int(coef*x + math.copysign(0.5, coef*x)), coord))
 
 #----------------------------------------------------------------
 def orio_nm_mode(info):
@@ -133,19 +134,19 @@ def orio_nm_mode(info):
 
 
 	loop_size = info['loop_size'].split(' ')
-	loop_size = map(int, loop_size)
-        loop_1=range(4,loop_size[0],4)
-        loop_2=range(4,loop_size[1],4)
+	loop_size = list(map(int, loop_size))
+	loop_1=list(range(4,loop_size[0],4))
+	loop_2=list(range(4,loop_size[1],4))
 	all_list_list = []
 	all_list_list.append(loop_1)
 	all_list_list.append(loop_2)
-        if len(loop_size)==3:
-                loop_3=range(4,loop_size[2],4)
+	if len(loop_size)==3:
+                loop_3=list(range(4,loop_size[2],4))
                 init_coord=[7,7,7]
                 all_list_list.append(loop_3)
-        else:
+	else:
                 init_coord=[7,7]
-        info['all_list_list']=all_list_list
+	info['all_list_list']=all_list_list
 
 	dim_num = len(init_coord)
 
@@ -187,7 +188,7 @@ def orio_nm_mode(info):
 	get_perf_cost_fixed = functools.partial(get_perf_cost, info)
 
 	# get the performance cost of each coordinate in the simplex
-	perf_costs = map(get_perf_cost_fixed, simplex)
+	perf_costs = list(map(get_perf_cost_fixed, simplex))
 	print('init simplex perf_costs: '+str(perf_costs))
 
 	#----------------main loop start----------------
@@ -198,8 +199,8 @@ def orio_nm_mode(info):
 
 
 		# sort the simplex coordinates in an increasing order of performance costs
-		sorted_simplex_cost = zip(simplex, perf_costs)
-		sorted_simplex_cost.sort(lambda x,y: cmp(x[1],y[1]))
+		sorted_simplex_cost = list(zip(simplex, perf_costs))
+		sorted_simplex_cost.sort(key=lambda x: x[1])
 		print('sorted_simplex_cost: '+str(sorted_simplex_cost))
 
 		# unbox the coordinate-cost tuples
@@ -265,7 +266,7 @@ def orio_nm_mode(info):
 		# reflection
 		refl_coords = get_reflection(refl_coefs, worst_coord, centroid)
 		print('refl_coords: '+str(refl_coords))
-		refl_perf_costs = map(get_perf_cost_fixed, refl_coords)
+		refl_perf_costs = list(map(get_perf_cost_fixed, refl_coords))
 
 		refl_perf_cost = min(refl_perf_costs)
 		ipos = refl_perf_costs.index(refl_perf_cost)
@@ -287,7 +288,7 @@ def orio_nm_mode(info):
 			# expansion
 			exp_coords = get_expansion(exp_coefs, refl_coord, centroid)
 			print('exp_coords: '+str(exp_coords))
-			exp_perf_costs = map(get_perf_cost_fixed, exp_coords)
+			exp_perf_costs = list(map(get_perf_cost_fixed, exp_coords))
 
 			exp_perf_cost = min(exp_perf_costs)
 			ipos = exp_perf_costs.index(exp_perf_cost)
@@ -308,7 +309,7 @@ def orio_nm_mode(info):
 			# outer contraction
 			cont_coords = get_contraction(cont_coefs, refl_coord, centroid)
 			print('cont_coords: '+str(cont_coords))
-			cont_perf_costs = map(get_perf_cost_fixed, cont_coords)
+			cont_perf_costs = list(map(get_perf_cost_fixed, cont_coords))
 
 			cont_perf_cost = min(cont_perf_costs)
 			ipos = cont_perf_costs.index(cont_perf_cost)
@@ -325,7 +326,7 @@ def orio_nm_mode(info):
 			# inner contraction
 			cont_coords = get_contraction(cont_coefs, worst_coord, centroid)
 			print('cont_coords: '+str(cont_coords))
-			cont_perf_costs = map(get_perf_cost_fixed, cont_coords)
+			cont_perf_costs = list(map(get_perf_cost_fixed, cont_coords))
 
 			cont_perf_cost = min(cont_perf_costs)
 			ipos = cont_perf_costs.index(cont_perf_cost)
@@ -343,7 +344,7 @@ def orio_nm_mode(info):
 			# shrinkage
 			simplex = get_shrinkage(shri_coef, best_coord, simplex)
 			print('shrinkage_coords: '+str(simplex))
-			perf_costs = map(get_perf_cost_fixed, simplex)
+			perf_costs = list(map(get_perf_cost_fixed, simplex))
 
 			print('--> shrinkage on %s' % best_coord )
 
