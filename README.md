@@ -31,7 +31,9 @@ Here, we provide [the Japanese version of this document](README-j.md).
 
 + PATT needs llvm clang, polly and python3.
 + We use LLVM5.0.0 for evaluation.
++ Tested on Ubuntu 26.04 + Python 3.14 + LLVM 5.0.0.
 + Command path to llvm is required.
++ Setting the environment variable `PATT_DEBUG=1` writes the debug log of opt to `patt_result/temp/build/kernel_polly_out.txt` (requires LLVM built with `LLVM_ENABLE_ASSERTIONS=ON`).
 
 
 

@@ -38,8 +38,12 @@ PATT (Polyhedral compilation-based AuTo Tile size optimizer) は、計算ルー�
 
 PATT を利用するには、llvm + clang + polly、python3 が必要です。論文のデータは、LLVM5.0.0を用いています。
 
+Ubuntu 26.04 + Python 3.14 + LLVM 5.0.0 で動作確認済みです。
+
 環境変数に、llvm の bin のパスを追加します。  
 `ex. $ export PATH=llvm5.0/build/bin:$PATH`
+
+環境変数 `PATT_DEBUG=1` を設定することで、opt のデバッグログが `patt_result/temp/build/kernel_polly_out.txt` に出力されます（`LLVM_ENABLE_ASSERTIONS=ON` を有効にしてビルドした LLVM でないと動作しません）。
 
 
 ## PATTのダウンロード
