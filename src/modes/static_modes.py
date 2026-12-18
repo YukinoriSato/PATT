@@ -118,7 +118,7 @@ def turbo_tiling_mode(info):
 	print('tiling size == '+INK)
 
 	prebuild(info['c_source_list'], info['cc_options'], info['kernel_file'])
-	build('-debug --polly-tile-sizes=' + str(I)+','+str(N)+','+str(K))
+	build('--polly-tile-sizes=' + str(I)+','+str(N)+','+str(K))
 	make_measure_script(int(info['threads']))
 	this_time = measure(info, info['remote'], int(info['repetition']), info['huge_num'])
         print("final_best_perf_cost: " + str(this_time))
@@ -128,7 +128,7 @@ def turbo_tiling_mode(info):
 	IKN_ic = str(I) + ', ' + str(N) + ', ' + str(K)
 	print('interchanged I,K,N == '+IKN_ic)
 
-	build('-debug --polly-tile-sizes=' + str(I)+','+str(N)+','+str(K))
+	build('--polly-tile-sizes=' + str(I)+','+str(N)+','+str(K))
 	this_time2 = measure(info, info['remote'], int(info['repetition']), info['huge_num'])
 
         if this_time < this_time2 :

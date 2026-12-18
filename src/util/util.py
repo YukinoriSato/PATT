@@ -118,7 +118,7 @@ def real_build(polly_additional_passes):
 	#all necessary files are included in patt_result/temp/prebuild
 
 	#patt's default options
-	polly_passes = '-debug '
+	polly_passes = '-debug ' if os.environ.get('PATT_DEBUG') == '1' else ''
 	polly_passes += '-basicaa '
 	polly_passes += '-polly-process-unprofitable '
 	polly_passes += '-polly-ignore-aliasing '
