@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 import sys
 from util.util import *
@@ -20,7 +20,7 @@ def exhaustive_search(info):
 				build('--polly-tile-sizes=' + ','.join(map(str, para)))
 				if info['mode'] == 'heatmap':
 					this_time = measure(info, info['remote'], int(info['repetition']), info['huge_num'])
-					print >> info['file'], ','.join(map(str, para)) +','+str(this_time)
+					print(','.join(map(str, para)) +','+str(this_time), file=info['file'])
 				else:
 					this_time = measure(info, info['remote'], int(info['repetition']), fastest_time)
 				print(str(para) + ": " + str(this_time))

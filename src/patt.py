@@ -1,6 +1,6 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
-#This script is for python2, llvm4.0
+#This script is for python3, llvm4.0
 #patt.py v3.0.6
 #2017/10/25(yyyy/mm/dd)
 #written by T.Y
@@ -33,10 +33,10 @@ def parse(argv):
 	#info['ll_source_list'] = []
 	info['cc_options'] = ''
 
-        info['grain']=grain
-        info['depth']=depth
-        info['grain_cut']=grain_cut
-        info['depth_cut']=depth_cut
+	info['grain']=grain
+	info['depth']=depth
+	info['grain_cut']=grain_cut
+	info['depth_cut']=depth_cut
 
 
 	for i in range(1, len(argv)):
@@ -51,7 +51,7 @@ def parse(argv):
 		else:
 			print("argument error")
 			sys.exit()
-        print patt_setting_file
+	print(patt_setting_file)
 	with open(patt_setting_file, 'r') as f:
 		line = f.readline()
 		while line:
@@ -89,7 +89,7 @@ def parse(argv):
 
 
 def patt(argv):
-        tm_init()
+	tm_init()
 	#print('[patt progress] patt start')
 
 
@@ -111,7 +111,7 @@ def patt(argv):
 
 
 	#print('[patt progress] patt end')
-        tm_print()
+	tm_print()
 
 if __name__ == '__main__':
 	patt(sys.argv)

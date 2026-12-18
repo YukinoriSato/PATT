@@ -36,7 +36,7 @@ PATT (Polyhedral compilation-based AuTo Tile size optimizer) は、計算ルー�
 
 ## PATTの利用環境
 
-PATT を利用するには、llvm + clang + polly、python2 が必要です。論文のデータは、LLVM5.0.0を用いています。
+PATT を利用するには、llvm + clang + polly、python3 が必要です。論文のデータは、LLVM5.0.0を用いています。
 
 環境変数に、llvm の bin のパスを追加します。  
 `ex. $ export PATH=llvm5.0/build/bin:$PATH`

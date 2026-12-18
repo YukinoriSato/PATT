@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 from scipy.optimize import basinhopping
 #from scipy.optimize import brute
@@ -7,6 +7,7 @@ from scipy.optimize import basinhopping
 #from scipy.optimize import minimize, rosen, rosen_der
 #from scipy import optimize
 from util.util import *
+import math
 
 #incompletion
 def basinhopping_mode(info):
@@ -56,7 +57,7 @@ def basinhopping_mode(info):
 def testfunc(x, *params):
 	print("testfunc start")
 	print(x)
-	x = map(round, x)
+	x = [math.copysign(abs(a)//1 + (abs(a)%1 >= 0.5), a) for a in x]
 	print(x)
 	return x[0]**2 + x[1]**2 + x[2]**2
 	#return (x[0]/100)**2 + (x[1]/100)**2 + (x[2]/100)**2
@@ -67,15 +68,15 @@ def evalfunc(x, *params):
 	print("original x")
 	print(x)
 
-	x = map(round, x)
-	x = map(int, x)
+	x = [math.copysign(abs(a)//1 + (abs(a)%1 >= 0.5), a) for a in x]
+	x = list(map(int, x))
 	while x[0] % 4 != 0:
 		x[0] += 1
 	while x[1] % 4 != 0:
 		x[1] += 1
 	while x[2] % 4 != 0:
 		x[2] += 1
-	x = map(lambda a: a if a>=8 else 8, x)
+	x = list(map(lambda a: a if a>=8 else 8, x))
 
 	print("modified x")
 	print(x)

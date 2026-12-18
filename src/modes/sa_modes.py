@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 #----------------------------------------------------------------
 #----------------------------------------------------------------
@@ -60,7 +60,7 @@ def init_temperature(info):
 	#compute the average performance-cost difference
 	min_cost = min(result_dict.values())
 	sum_diff = 0.0
-	for key, value in result_dict.iteritems():
+	for key, value in result_dict.items():
 		sum_diff += value - min_cost
 	avg_diff = sum_diff / float(len(result_dict))
 	if avg_diff == 0.0:
@@ -121,26 +121,26 @@ def orio_sa_mode(info):
 	make_measure_script(int(info['threads']))
 
 	loop_size = info['loop_size'].split(' ')
-	loop_size = map(int, loop_size)
-        loop_1=range(4,loop_size[0],4)
-        loop_2=range(4,loop_size[1],4)
+	loop_size = list(map(int, loop_size))
+	loop_1=range(4,loop_size[0],4)
+	loop_2=range(4,loop_size[1],4)
 	all_list_list = []
 	all_list_list.append(loop_1)
 	all_list_list.append(loop_2)
-        if len(loop_size)==3:
+	if len(loop_size)==3:
                 loop_3=range(4,loop_size[2],4)
                 init_coord=[7,7,7]
                 all_list_list.append(loop_3)
-        else:
+	else:
                 init_coord=[7,7]
-        info['all_list_list']=all_list_list
+	info['all_list_list']=all_list_list
 
 	dim_num = len(init_coord)
 
-        local_distance=0
-        neigbor_distance=1
-        cooling_factor=0.95
-        final_temp_ratio=0.005
+	local_distance=0
+	neigbor_distance=1
+	cooling_factor=0.95
+	final_temp_ratio=0.005
 
 
 	#init temp

@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 from util.util import *
 import math
@@ -164,7 +164,7 @@ def iterative_search(info, patt_util, width_list, depth, prev_eval, finest_flags
 			step = width_len // ((grain-1)*2)
 			new_start = start
 			new_end = end
-                        print "dim%d step %d" %(i,step)
+			print("dim%d step %d" %(i,step))
 			if step == 0:
 				if finest_flags[i] == True:
 					#end
@@ -260,7 +260,7 @@ def i_patt_mode(info):
 	#i_patt specific
         
 	loop_size = info['loop_size'].split(' ')
-	loop_size = map(int, loop_size)
+	loop_size = list(map(int, loop_size))
 
 	if len(loop_size) == 3:
 	#if len(loop_size) == 3 or len(loop_size) == 2:
@@ -300,7 +300,7 @@ def s_patt_mode(info):
 	patt_start(info, patt_util)
 
 	loop_size = info['loop_size'].split(' ')
-	loop_size = map(int, loop_size)
+	loop_size = list(map(int, loop_size))
 
 	#s_patt specific
 	if len(loop_size) == 3:
@@ -341,7 +341,7 @@ def s_patt_plus_mode(info):
 
 	#i_patt specific
 	loop_size = info['loop_size'].split(' ')
-	loop_size = map(int, loop_size)
+	loop_size = list(map(int, loop_size))
 
 	if len(loop_size) == 3:
 	#if len(loop_size) == 3 or len(loop_size) == 2:
@@ -401,7 +401,7 @@ def d_patt_mode(info):
 	patt_start(info, patt_util)
 
 	loop_size = info['loop_size'].split(',')
-	loop_size = map(int, loop_size)
+	loop_size = list(map(int, loop_size))
 	width_list = [[24,24],[1,loop_size[1]],[1,loop_size[2]]]
 
 	#iterative_search(info, patt_util, width_list, int(info['depth']), [[32,32,32],10000])

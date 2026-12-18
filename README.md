@@ -29,7 +29,7 @@ Here, we provide [the Japanese version of this document](README-j.md).
 
 ## System requirements
 
-+ PATT needs llvm clang, polly and python2.
++ PATT needs llvm clang, polly and python3.
 + We use LLVM5.0.0 for evaluation.
 + Command path to llvm is required.
 
